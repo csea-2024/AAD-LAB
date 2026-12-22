@@ -1,0 +1,147 @@
+WEEK 1 @java
+
+package com.example.exp1;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+public class MainActivity extends Activity {
+
+    float font = 24;
+    int i = 1;
+    int f = 1;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        final TextView t1 =
+                (TextView) findViewById(R.id.textView1);
+
+        Button b1 = (Button) findViewById(R.id.button1);
+        Button b2 = (Button) findViewById(R.id.button2);
+        Button b3 = (Button) findViewById(R.id.button3);
+
+        // Change Font Size
+        b1.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) {
+                t1.setTextSize(font);
+                font = font + 4;
+
+                if (font == 40)
+                    font = 20;
+            }
+        });
+
+        // Change Text Color
+        b2.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) {
+
+                switch (i) {
+                    case 1:
+                        t1.setTextColor(Color.BLUE);
+                        break;
+
+                    case 2:
+                        t1.setTextColor(Color.GREEN);
+                        break;
+
+                    case 3:
+                        t1.setTextColor(Color.RED);
+                        break;
+
+                    case 4:
+                        t1.setTextColor(Color.MAGENTA);
+                        break;
+                }
+
+                i++;
+
+                if (i == 5)
+                    i = 1;
+            }
+        });
+
+        // Change Font Style
+        b3.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) {
+
+                switch (f) {
+                    case 1:
+                        t1.setTypeface(Typeface.DEFAULT,
+                                Typeface.NORMAL);
+                        break;
+
+                    case 2:
+                        t1.setTypeface(Typeface.DEFAULT,
+                                Typeface.BOLD);
+                        break;
+
+                    case 3:
+                        t1.setTypeface(Typeface.DEFAULT,
+                                Typeface.ITALIC);
+                        break;
+
+                    case 4:
+                        t1.setTypeface(Typeface.DEFAULT,
+                                Typeface.BOLD_ITALIC);
+                        break;
+                }
+
+                f++;
+
+                if (f == 5)
+                    f = 1;
+            }
+        });
+    }
+}
+
+@xml
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#000000">
+
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:gravity="center"
+        android:text="HELLO WORLD"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FF0000"/>
+
+    <Button
+        android:id="@+id/button1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change font size"/>
+
+    <Button
+        android:id="@+id/button2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change color"/>
+
+    <Button
+        android:id="@+id/button3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change font"/>
+
+</LinearLayout>
